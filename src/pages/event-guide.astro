@@ -1,0 +1,569 @@
+---
+// 当日案内（/event-guide/）。参加者に直リンクで配るページなので、サイト内からはリンクしない。
+// 検索エンジンにも載せないよう noindex にしている。
+//
+// 内容は 2026 年の当日案内をもとにした仮のもの。「（仮）」「準備中」の箇所は確定したら書き換える。
+import Layout from '~/layouts/2027Sub.astro';
+import { conference } from '~/data/2027/conference';
+
+/** true の間はページ先頭に「内容は仮です」の注意を出す。内容が確定したら false にする */
+const isDraft = true;
+
+/** アンケート。URL が決まったら入れる（空の間は「準備中」と出す） */
+const surveys: { label: string; href: string }[] = [];
+
+/** 受付で見せる connpass の参加 QR コード */
+const ticketUrl = conference.registrationUrl ? `${conference.registrationUrl.replace(/\/$/, '')}/ticket/` : undefined;
+
+/** 部屋とハッシュタグ（仮: 2026 年の部屋割り） */
+const rooms = [
+  { room: 'Room 201', name: 'ホタルイカ', tag: 'burikaigi_h' },
+  { room: 'Room 202', name: 'シロエビ', tag: 'burikaigi_s' },
+  { room: 'Room 203', name: 'マス', tag: 'burikaigi_m' },
+  { room: 'Room 204', name: 'ブリ', tag: 'burikaigi_b' },
+];
+const mainTag = conference.hashtag;
+const tweetUrl = (tag: string) => `https://x.com/intent/tweet?hashtags=${tag},${mainTag}`;
+
+/** Wi-Fi。決まったら入れる */
+const wifi: { ssid: string; password: string } | undefined = undefined;
+
+const toc = [
+  { id: 'check-in', label: '受付・入場' },
+  { id: 'baggage', label: '荷物・忘れもの' },
+  { id: 'help', label: '困ったときは' },
+  { id: 'map', label: '会場マップ' },
+  { id: 'timetable', label: 'タイムテーブル' },
+  { id: 'hashtags', label: 'ハッシュタグ' },
+  { id: 'break', label: '休憩・充電・Wi-Fi' },
+  { id: 'food', label: '飲食' },
+  { id: 'smoke', label: '喫煙所' },
+  { id: 'requests', label: 'お願い' },
+  { id: 'after-party', label: '懇親会' },
+  { id: 'survey', label: 'アンケート' },
+];
+const xUrl = `https://x.com/${conference.x}`;
+---
+
+<Layout title="当日案内" ogTitle={`当日案内 | BuriKaigi ${conference.year}`} noindex>
+  <div class="layout">
+  <article>
+    <h1>BuriKaigi {conference.year} 当日案内</h1>
+
+    {isDraft && <p class="draft">このページの内容は準備中です。「（仮）」の箇所は変わる可能性があります。</p>}
+
+    <div class="message">
+      <p class="strong">参加者みんなで作るイベントです。</p>
+      <p>お互いに配慮しながら、心地よい場づくりにご協力ください。</p>
+    </div>
+    <p class="intro">
+      受付方法、会場のこと、当日の連絡先などをまとめたページです。スマホにブックマークしておくと便利です。
+    </p>
+
+    <section id="check-in" tabindex="-1">
+      <h2>受付・入場・ストラップ</h2>
+      <ol class="steps">
+        <li>受付で connpass の参加 QR コードを見せる</li>
+        <li>名札・ストラップを受け取る</li>
+        <li>会場内では名札・ストラップを常に着用する</li>
+      </ol>
+      <ul>
+        <li>ワークショップ・懇親会は、それぞれ別に受付が必要です</li>
+        <li>DAY 2 は、受付済みの方はそのまま入場できます（ストラップをなくさないように）</li>
+      </ul>
+      {
+        ticketUrl && (
+          <p class="actions">
+            <a class="btn primary" href={ticketUrl} target="_blank" rel="noopener noreferrer">
+              受付用 QR コードを開く
+            </a>
+          </p>
+        )
+      }
+    </section>
+
+    <section id="baggage" tabindex="-1">
+      <h2>荷物（クローク）・忘れもの</h2>
+      <div class="caution">
+        <p class="caution-title">ご注意</p>
+        <ul>
+          <li><strong>貴重品（財布・パソコン・スマホなど）は預けないでください</strong></li>
+          <li>（仮）お昼に施錠したあとは、<strong>途中で荷物を出せません</strong>（名刺入れや財布の出し忘れに注意）</li>
+        </ul>
+      </div>
+      <h3>預ける</h3>
+      <ul>
+        <li>（仮）場所: 1 階 101 号室（セルフ式）</li>
+        <li>（仮）時間: DAY 1 / DAY 2 とも、基調講演の後からお昼まで</li>
+        <li>荷札の本券・半券の両方に名前を書き、本券を荷物につける</li>
+        <li>半券はストラップに入れておく</li>
+      </ul>
+      <h3>受け取る</h3>
+      <ul>
+        <li>（仮）DAY 1: 本会終了後（17 時ごろ）</li>
+        <li>（仮）DAY 2: クロージング終了後（18 時 20 分ごろ）</li>
+        <li>必ずこの時間に取りに来てください</li>
+      </ul>
+      <h3>忘れもの</h3>
+      <ul>
+        <li>見つけたら受付まで届けてください</li>
+        <li>休憩場所や充電コーナーに置いたままの物は、忘れものとして回収することがあります</li>
+      </ul>
+    </section>
+
+    <section id="help" tabindex="-1">
+      <h2>困ったときはスタッフまで</h2>
+      <div class="with-image">
+        <ul>
+          <li>困ったときは、近くのスタッフに声をかけてください</li>
+          <li>運営コアスタッフ: <strong>法被（はっぴ）</strong>（写真）</li>
+          <li>（仮）当日スタッフ: <strong>朱色の T シャツ</strong></li>
+          <li>
+            最新の案内: <a href={xUrl} target="_blank" rel="noopener noreferrer">公式 X（@{conference.x}）</a>
+          </li>
+        </ul>
+        <img src="/images/2026/happi.png" alt="運営スタッフの法被" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="map" tabindex="-1">
+      <h2>会場マップ</h2>
+      <ul>
+        <li>会場マップは準備中です</li>
+        <li><strong>会場の転換時は、いったん部屋から出てください</strong></li>
+      </ul>
+    </section>
+
+    <section id="timetable" tabindex="-1">
+      <h2>タイムテーブル</h2>
+      <ul>
+        <li>セッションの時間・部屋割りはタイムテーブルで確認してください</li>
+        <li>当日も変わることがあるので、開始前にもう一度確認を</li>
+      </ul>
+      <p class="actions">
+        {
+          conference.timetableUrl ? (
+            <a class="btn primary" href={conference.timetableUrl} target="_blank" rel="noopener noreferrer">
+              タイムテーブルを見る
+            </a>
+          ) : (
+            <span class="pending">タイムテーブルは準備中です</span>
+          )
+        }
+      </p>
+    </section>
+
+    <section id="hashtags" tabindex="-1">
+      <h2>SNS・ハッシュタグ</h2>
+      <p>SNS に投稿するときは、ぜひハッシュタグを付けてください。（仮）部屋ごとのハッシュタグは次のとおりです。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="room">部屋</th>
+              <th scope="col">名称</th>
+              <th scope="col">ハッシュタグ</th>
+              <th scope="col"><span class="visually-hidden">操作</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rooms.map((r) => (
+                <tr>
+                  <td class="room">{r.room}</td>
+                  <td>{r.name}</td>
+                  <td>
+                    <code>#{r.tag}</code>
+                  </td>
+                  <td class="ops">
+                    <a href={tweetUrl(r.tag)} target="_blank" rel="noopener noreferrer" aria-label={`#${r.tag} を付けて X でポストする`}>
+                      <img src="/images/x.svg" alt="" width="16" height="16" />
+                    </a>
+                    <button type="button" class="copy" data-copy={`#${r.tag} #${mainTag}`}>
+                      コピー
+                    </button>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="break" tabindex="-1">
+      <h2>休憩・充電・Wi-Fi</h2>
+      <ul>
+        <li>休憩スペース: 会場の案内に従ってご利用ください</li>
+        <li>電源: 譲り合って使ってください（長時間の占有はご遠慮ください）</li>
+        {
+          wifi ? (
+            <li>
+              Wi-Fi: SSID <code>{wifi.ssid}</code> / パスワード <code>{wifi.password}</code>
+            </li>
+          ) : (
+            <li>Wi-Fi: 準備中</li>
+          )
+        }
+      </ul>
+    </section>
+
+    <section id="food" tabindex="-1">
+      <h2>飲食</h2>
+      <ul>
+        <li>（仮）昼食: <strong>無料のお弁当</strong>を配ります（数に限りがあるため先着順）</li>
+        <li>（仮）食べる場所: 各部屋で。<strong>展示エリアでは飲食できません</strong></li>
+        <li>（仮）お菓子・飲み物: 休憩エリアにあります。自由にどうぞ</li>
+        <li>ゴミ: 分別し、容器は軽くつぶして捨ててください</li>
+      </ul>
+    </section>
+
+    <section id="smoke" tabindex="-1">
+      <h2>喫煙所</h2>
+      <ul>
+        <li>喫煙所以外は禁煙です</li>
+        <li>（仮）場所: エスカレーターで 1 階に下りて右手、交流ギャラリーの奥の自販機のあたり</li>
+      </ul>
+    </section>
+
+    <section id="requests" tabindex="-1">
+      <h2>お願い</h2>
+      <ul>
+        <li>（仮）DAY 2 の最後に全体写真を撮ります。ぜひご参加ください</li>
+        <li>混雑が予想されます。譲り合いにご協力ください</li>
+        <li><a href="/coc/">行動規範</a>を守ってご参加ください</li>
+      </ul>
+    </section>
+
+    <section id="after-party" tabindex="-1">
+      <h2>懇親会</h2>
+      <ul>
+        <li>日時: DAY 2 の夜（鰤しゃぶ懇親会）</li>
+        <li>会場・受付用 QR コード・移動方法: 準備中</li>
+      </ul>
+    </section>
+
+    <section id="survey" tabindex="-1">
+      <h2>参加者アンケート</h2>
+      <p>イベントをよくするため、アンケートへのご協力をお願いします。数分で終わります。</p>
+      <p class="actions">
+        {
+          surveys.length > 0 ? (
+            surveys.map((s) => (
+              <a class="btn primary" href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            ))
+          ) : (
+            <span class="pending">アンケートは準備中です</span>
+          )
+        }
+      </p>
+    </section>
+  </article>
+    <!-- 目次: PC・タブレットでは本文の右に固定表示する。スマホでは出さない -->
+    <aside class="toc">
+      <nav aria-label="目次">
+        <ul>
+          {
+            toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</Layout>
+
+<script>
+  // ハッシュタグのコピー。押したボタンの文言を一時的に変えて結果を知らせる
+  document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((button) => {
+    const label = button.textContent ?? '';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'コピーしました';
+      } catch {
+        button.textContent = 'コピーできませんでした';
+      }
+      setTimeout(() => (button.textContent = label), 2000);
+    });
+  });
+</script>
+
+<style>
+  .layout {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+  article {
+    min-width: 0;
+  }
+  /* 目次は PC・タブレット幅でだけ、本文の右に置いてスクロールに追従させる */
+  .toc {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .layout {
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      gap: clamp(32px, 4vw, 56px);
+      align-items: start;
+    }
+    .toc {
+      display: block;
+      position: sticky;
+      /* ヘッダーはスクロールで流れるので、画面の上端から少しだけ空ける */
+      top: 24px;
+      /* 本文の見出しの高さにそろえる */
+      margin-top: 8px;
+    }
+  }
+  h1 {
+    margin: 0;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ai);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--ai);
+  }
+  .draft {
+    margin: 24px 0 0;
+    padding: 12px 16px;
+    border: 2px dashed var(--kin-deep);
+    border-radius: 12px;
+    background: #fffaf0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .message {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: var(--ai);
+    color: var(--shiro);
+  }
+  .message p {
+    margin: 0;
+  }
+  .message .strong {
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .intro {
+    margin: 16px 0 0;
+    font-size: 15px;
+  }
+  .toc nav {
+    padding: 12px 10px;
+    border-radius: 16px;
+    background: var(--washi);
+    /* 今見ている項目を目次で示す（JS なし）。対応ブラウザだけで効き、未対応なら強調が出ないだけ */
+    scroll-target-group: auto;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc a {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ai);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--kin);
+    text-underline-offset: 0.3em;
+  }
+  /* 色だけに頼らないよう、文字色に加えて白い背景で示す */
+  .toc a:target-current {
+    background: var(--shiro);
+    color: var(--ai-deep);
+  }
+  /* 項目は枠で囲まず、余白と細い罫線で区切る */
+  section {
+    margin-top: 40px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+    /* ヘッダーに隠れないよう、目次から飛んだときに上に余白を取る */
+    scroll-margin-top: 96px;
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ai);
+  }
+  section p {
+    margin: 0 0 8px;
+  }
+  /* Tailwind の初期化でリストの記号が消えるので、ここで戻す */
+  section ul,
+  section ol {
+    margin: 0;
+    padding-left: 1.4em;
+    line-height: 1.7;
+  }
+  section ul {
+    list-style: disc;
+  }
+  section ol {
+    list-style: decimal;
+  }
+  section li + li {
+    margin-top: 6px;
+  }
+  section li::marker {
+    color: var(--kin-deep);
+    font-weight: 700;
+  }
+  section ul + ul,
+  section ol + ul {
+    margin-top: 12px;
+  }
+  h3 {
+    margin: 20px 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ai);
+  }
+  /* 手順は番号付きの丸で見せる */
+  section .steps {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 2.2em;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--ai);
+    color: var(--shiro);
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1.6em;
+    text-align: center;
+  }
+  /* 特に気をつけてほしいこと */
+  .caution {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fffaf0;
+    border: 1px solid var(--kin-deep);
+  }
+  .caution-title {
+    margin: 0 0 4px;
+    font-weight: 700;
+    color: var(--kin-deep);
+  }
+  section a:not(.btn) {
+    color: var(--ai);
+    font-weight: 700;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 0;
+  }
+  .pending {
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+  .with-image {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 20px;
+    align-items: center;
+  }
+  .with-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th,
+  td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    color: var(--ai);
+  }
+  code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--washi);
+    font-size: 0.95em;
+  }
+  .ops {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .copy {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--shiro);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ai);
+    cursor: pointer;
+  }
+  .copy:hover {
+    border-color: var(--ai);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .with-image {
+      grid-template-columns: 1fr;
+    }
+    .with-image img {
+      max-width: 200px;
+    }
+    /* 狭い画面では部屋番号を省き、ハッシュタグと X・コピーのボタンを横スクロールなしで見せる */
+    .room {
+      display: none;
+    }
+  }
+</style>
