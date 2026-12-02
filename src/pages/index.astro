@@ -30,13 +30,16 @@ const latestNews: NewsItem[] = allNews
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 3);
 
-const [keynotes, events, sponsors] = await Promise.all([getKeynotes(), getEvents(), getSponsors()]);
+const [speakers, events, sponsors] = await Promise.all([getKeynotes(), getEvents(), getSponsors()]);
+const keynotes = speakers.filter((s) => s.data.keynote);
+const invitedTalks = speakers.filter((s) => !s.data.keynote);
 
 // データが 1 件もないセクションは、本文・ナビとも出さない
 const sections = [
   { id: 'overview', label: 'BuriKaigiとは？', visible: true },
   { id: 'news', label: 'お知らせ', visible: latestNews.length > 0 },
-  { id: 'keynotes', label: '招待講演', visible: keynotes.length > 0 },
+  { id: 'keynote', label: '基調講演', visible: keynotes.length > 0 },
+  { id: 'keynotes', label: '招待講演', visible: invitedTalks.length > 0 },
   // 内容が決まるまでは Coming Soon で出しておく
   { id: 'workshops', label: 'ワークショップ', visible: true },
   { id: 'events', label: 'イベント', visible: events.length > 0 },
@@ -52,7 +55,8 @@ const nav = sections.filter((s) => s.visible).map((s) => ({ href: `#${s.id}`, la
     <Hero />
     <Overview />
     {shown.has('news') && <News news={latestNews} />}
-    {shown.has('keynotes') && <Keynotes keynotes={keynotes} />}
+    {shown.has('keynote') && <Keynotes id="keynote" title="基調講演" keynotes={keynotes} featured />}
+    {shown.has('keynotes') && <Keynotes id="keynotes" title="招待講演" keynotes={invitedTalks} />}
     {shown.has('workshops') && <ComingSoonSection id="workshops" title="ワークショップ" />}
     {shown.has('events') && <Events events={events} />}
     {shown.has('sponsors') && <Sponsors sponsors={sponsors} />}

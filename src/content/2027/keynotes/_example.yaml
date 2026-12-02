@@ -9,3 +9,4 @@ x: example # 任意。@ は不要
 facebook: example # 任意。facebook.com/ 以降のユーザー名
 url: https://fortee.jp/burikaigi-2027/proposal/xxxx # 任意
 order: 0 # 任意。並び順（昇順）
+keynote: true # 任意。true なら基調講演、省略すると招待講演の欄に出す
