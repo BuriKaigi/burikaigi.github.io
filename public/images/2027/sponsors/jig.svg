@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 939.89 489.98">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #333;
+      }
+    </style>
+  </defs>
+  <g id="logo">
+    <g>
+      <g>
+        <rect class="cls-2" x="120" y="70" width="50" height="50"/>
+        <polygon class="cls-2" points="120 169.99 120 369.99 70 369.99 70 419.99 170 419.99 170 169.99 120 169.99"/>
+        <rect class="cls-2" x="219.99" y="169.99" width="50" height="150"/>
+        <rect class="cls-2" x="219.99" y="70" width="50" height="50"/>
+        <path class="cls-2" d="M319.99,169.99v150h99.99v50h-99.99v50h150v-199.99h50v-50h-199.99ZM419.99,269.99h-50v-50h50v50Z"/>
+        <rect class="cls-2" x="519.98" y="269.99" width="50.02" height="50"/>
+        <polygon class="cls-2" points="620 169.99 620 369.99 570.01 369.99 570.01 419.99 620 419.99 670.01 419.99 670.01 169.99 620 169.99"/>
+        <rect class="cls-2" x="620" y="70" width="50" height="50"/>
+        <path class="cls-2" d="M720,169.99v249.99h50v-100h100v-150h-150ZM820,269.99h-50v-50h50v50Z"/>
+      </g>
+      <rect class="cls-1" width="939.89" height="489.98"/>
+    </g>
+  </g>
+</svg>
