@@ -6,6 +6,7 @@ import Overview from '~/components/2027/Overview.astro';
 import News from '~/components/2027/News.astro';
 import Keynotes from '~/components/2027/Keynotes.astro';
 import Events from '~/components/2027/Events.astro';
+import EventInfo from '~/components/2027/EventInfo.astro';
 import Sponsors from '~/components/2027/Sponsors.astro';
 import ComingSoonSection from '~/components/2027/ComingSoonSection.astro';
 import BuriEasterEgg from '~/components/2027/BuriEasterEgg.astro';
@@ -43,6 +44,7 @@ const sections = [
   // 内容が決まるまでは Coming Soon で出しておく
   { id: 'workshops', label: 'ワークショップ', visible: true },
   { id: 'events', label: 'イベント', visible: events.length > 0 },
+  { id: 'event-info', label: '開催情報', visible: true },
   { id: 'sponsors', label: 'スポンサー', visible: sponsors.length > 0 || conference.sponsorRecruitment !== undefined },
 ];
 const shown = new Set(sections.filter((s) => s.visible).map((s) => s.id));
@@ -59,6 +61,7 @@ const nav = sections.filter((s) => s.visible).map((s) => ({ href: `#${s.id}`, la
     {shown.has('keynotes') && <Keynotes id="keynotes" title="招待講演" keynotes={invitedTalks} />}
     {shown.has('workshops') && <ComingSoonSection id="workshops" title="ワークショップ" />}
     {shown.has('events') && <Events events={events} />}
+    {shown.has('event-info') && <EventInfo />}
     {shown.has('sponsors') && <Sponsors sponsors={sponsors} />}
   </main>
   <Footer />
