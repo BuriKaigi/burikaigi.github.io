@@ -6,15 +6,17 @@ type Props = {
   id: string;
   title: string;
   keynotes: CollectionEntry<'keynotes2027'>[];
+  /** true なら招待講演より大きいカードで、中央にそろえて並べる（基調講演用） */
+  featured?: boolean;
 };
 
-const { id, title, keynotes } = Astro.props;
+const { id, title, keynotes, featured = false } = Astro.props;
 ---
 
 <section class="paper" id={id}>
   <div class="wrap">
     <h2 class="section-title">{title}</h2>
-    <ul class="speakers">
+    <ul class:list={['speakers', { featured }]}>
       {
         keynotes.map(({ data }) => (
           <li class="speaker">
@@ -82,6 +84,22 @@ const { id, title, keynotes } = Astro.props;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 24px;
+  }
+  /* 基調講演: 招待講演のカード（PC で約 330px 幅）よりひと回り大きくし、人数が少なくても中央に寄せる */
+  .speakers.featured {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+  .featured .speaker {
+    width: min(100%, 400px);
+  }
+  .featured .name {
+    font-size: 20px;
+  }
+  .featured .affiliation {
+    font-size: 14px;
   }
   .speaker {
     border: 2px solid var(--ai);

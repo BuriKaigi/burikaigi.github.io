@@ -137,6 +137,7 @@ const recruitment = conference.sponsorRecruitment;
   .plan h3 {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 16px;
     margin: 0 0 16px;
     font-family: var(--display);
@@ -145,31 +146,40 @@ const recruitment = conference.sponsorRecruitment;
     letter-spacing: 0.08em;
     color: var(--ai);
   }
-  /* 見出しの右に罫線を引く */
+  /* 見出しの左右に罫線を引き、見出しを中央に置く（ロゴの中央寄せとそろえる） */
+  .plan h3::before,
   .plan h3::after {
     content: '';
     flex: 1;
     height: 1px;
     background: var(--line);
   }
+  /* 列数はプランごとに決め、端数の行は中央に寄せる（基調講演の並びとそろえる） */
   .logos {
+    --cols: 4;
+    --gap: 16px;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+  }
+  .logos > li {
+    width: calc((100% - var(--gap) * (var(--cols) - 1)) / var(--cols));
   }
   .logos.xl {
-    grid-template-columns: repeat(2, 1fr);
+    --cols: 2;
   }
   .logos.lg {
-    grid-template-columns: repeat(3, 1fr);
+    --cols: 3;
   }
   .logos.md {
-    grid-template-columns: repeat(4, 1fr);
+    --cols: 4;
   }
   .logos.sm {
-    grid-template-columns: repeat(5, 1fr);
+    --cols: 5;
   }
   .tile {
     display: flex;
@@ -219,14 +229,14 @@ const recruitment = conference.sponsorRecruitment;
   }
   @media (max-width: 760px) {
     .logos.xl {
-      grid-template-columns: 1fr;
+      --cols: 1;
     }
     .logos.lg,
     .logos.md {
-      grid-template-columns: repeat(2, 1fr);
+      --cols: 2;
     }
     .logos.sm {
-      grid-template-columns: repeat(3, 1fr);
+      --cols: 3;
     }
   }
 </style>

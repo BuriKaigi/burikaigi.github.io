@@ -55,7 +55,7 @@ const nav = sections.filter((s) => s.visible).map((s) => ({ href: `#${s.id}`, la
     <Hero />
     <Overview />
     {shown.has('news') && <News news={latestNews} />}
-    {shown.has('keynote') && <Keynotes id="keynote" title="基調講演" keynotes={keynotes} />}
+    {shown.has('keynote') && <Keynotes id="keynote" title="基調講演" keynotes={keynotes} featured />}
     {shown.has('keynotes') && <Keynotes id="keynotes" title="招待講演" keynotes={invitedTalks} />}
     {shown.has('workshops') && <ComingSoonSection id="workshops" title="ワークショップ" />}
     {shown.has('events') && <Events events={events} />}
