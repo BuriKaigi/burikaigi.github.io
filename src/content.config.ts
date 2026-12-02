@@ -53,6 +53,8 @@ const keynotes2027 = defineCollection({
     /** セッション詳細（fortee など） */
     url: z.url().optional(),
     order: z.number().default(0),
+    /** true なら基調講演、false（省略）なら招待講演の欄に出す */
+    keynote: z.boolean().default(false),
   }),
 });
 

@@ -1,16 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
+// 基調講演・招待講演の欄（同じカードで並べる）
 type Props = {
+  id: string;
+  title: string;
   keynotes: CollectionEntry<'keynotes2027'>[];
 };
 
-const { keynotes } = Astro.props;
+const { id, title, keynotes } = Astro.props;
 ---
 
-<section class="paper" id="keynotes">
+<section class="paper" id={id}>
   <div class="wrap">
-    <h2 class="section-title">招待講演</h2>
+    <h2 class="section-title">{title}</h2>
     <ul class="speakers">
       {
         keynotes.map(({ data }) => (
@@ -61,12 +64,6 @@ const { keynotes } = Astro.props;
           </li>
         ))
       }
-      {/* 講演者は確定次第追加していくため、まだ増えることを示す枠を末尾に置く */}
-      <li class="speaker more">
-        <span class="placeholder" aria-hidden="true" />
-        <p class="more-title">And more...</p>
-        <p class="more-text">招待講演者は確定次第、<br />順次掲載します</p>
-      </li>
     </ul>
   </div>
 </section>
@@ -170,36 +167,6 @@ const { keynotes } = Astro.props;
     white-space: pre-line;
     font-size: 13px;
     opacity: 0.8;
-  }
-  .more {
-    position: relative;
-    justify-content: center;
-    align-items: center;
-    min-height: 240px;
-    padding: 32px 24px;
-    border-style: dashed;
-    text-align: center;
-  }
-  .more .placeholder {
-    background-size: 45%;
-    opacity: 0.12;
-  }
-  .more p {
-    position: relative;
-    margin: 0;
-    color: var(--ai);
-  }
-  .more-title {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: 0.08em;
-  }
-  .more-text {
-    margin-top: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.7;
   }
   .links {
     display: flex;
