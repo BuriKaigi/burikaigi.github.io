@@ -1,0 +1,202 @@
+---
+import { conference, toDayParts } from '~/data/2027/conference';
+
+// 開催日時・会場・参加対象・参加費と、アクセス・地図をまとめて出す
+const days = conference.days.map((iso, i) => {
+  const d = toDayParts(iso);
+  return `DAY ${i + 1}: ${d.year}年${d.month}月${d.day}日（${d.weekdayJa}）`;
+});
+const { venue } = conference;
+// strong: 太字にする行数（日時は全行、会場名と「無料」は 1 行目だけ）
+const details = [
+  { title: '日時', items: days, strong: days.length },
+  { title: '会場', items: [venue.name, venue.address], strong: 1 },
+  { title: '参加対象', items: conference.audience, strong: 0 },
+  { title: '参加費', items: conference.fee, strong: 1 },
+];
+const access = [
+  { title: '電車でお越しの方', items: venue.access.train },
+  { title: 'お車でお越しの方', items: venue.access.car },
+];
+---
+
+<section class="paper" id="event-info">
+  <div class="wrap">
+    <h2 class="section-title">開催情報</h2>
+    <div class="grid">
+      <dl class="details">
+        {
+          details.map((detail) => (
+            <div class="row">
+              <dt>{detail.title}</dt>
+              <dd>
+                <ul>
+                  {detail.items.map((item, i) => (
+                    <li class:list={{ strong: i < detail.strong }}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="access">
+        <h3>アクセス</h3>
+        {
+          access.map((group) => (
+            <div class="group">
+              <h4>{group.title}</h4>
+              <ul>
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div class="map">
+          <iframe
+            src={venue.embedUrl}
+            title={`${venue.name} の地図`}
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <a class="map-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
+          Google マップで開く<span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .paper {
+    padding-top: clamp(56px, 8vw, 104px);
+  }
+  .section-title {
+    color: var(--ai);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 28px;
+    align-items: start;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .details {
+    margin: 0;
+    border: 2px solid var(--ai);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+  .row + .row {
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--display);
+    font-weight: 800;
+    color: var(--ai);
+  }
+  dd {
+    margin: 0;
+    line-height: 1.8;
+  }
+  dd li.strong {
+    font-weight: 700;
+  }
+  /* 数字の幅をそろえ、「DAY 1:」「DAY 2:」の後ろの日付の左端をそろえる */
+  dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .access {
+    padding: 24px;
+    background: var(--washi);
+    border-radius: 20px;
+  }
+  .access h3 {
+    margin: 0 0 16px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--ai);
+  }
+  .group + .group {
+    margin-top: 16px;
+  }
+  .group h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .group li {
+    position: relative;
+    padding-left: 1.1em;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .group li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--kin-deep);
+  }
+  .map {
+    margin-top: 20px;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--shiro);
+  }
+  .map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .map-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ai);
+    text-decoration: none;
+  }
+  .map-link span {
+    margin-left: 0.4em;
+  }
+  .map-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--kin);
+    text-underline-offset: 0.3em;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 16px 20px;
+    }
+    .access {
+      padding: 20px;
+    }
+  }
+</style>
