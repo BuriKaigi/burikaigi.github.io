@@ -11,6 +11,8 @@ export const getKeynotes = async () => (await getCollection('keynotes2027')).sor
 
 export const getEvents = async () => (await getCollection('events2027')).sort(byOrder);
 
+export const getWorkshops = async () => (await getCollection('workshops2027')).sort(byOrder);
+
 type SponsorOrdered = Ordered & { data: { appliedAt?: Date } };
 
 // order の昇順 → 申込日時の昇順（未設定は後ろ）→ ファイル名順

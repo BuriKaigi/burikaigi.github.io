@@ -72,4 +72,45 @@ const events2027 = defineCollection({
   }),
 });
 
-export const collections = { sponsors2027, keynotes2027, events2027 };
+// src/content/2027/workshops/*.yaml
+// ワークショップ・ハッカソンなど、実践型企画の紹介
+const workshops2027 = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.yaml', base: './src/content/2027/workshops' }),
+  schema: z.object({
+    title: z.string(),
+    /** 種別ラベル（例: ハッカソン、ハンズオン） */
+    category: z.string().optional(),
+    /** 1 = DAY 1, 2 = DAY 2 */
+    day: z.union([z.literal(1), z.literal(2)]).optional(),
+    /** 概要文（空行で段落分け） */
+    description: z.string(),
+    /** キーワード一覧の見出し */
+    topicsLabel: z.string().default('テーマ'),
+    /** テーマや扱うトピックのキーワード一覧 */
+    topics: z.array(z.string()).default([]),
+    /** 日時・会場・対象・参加費などの要点 */
+    details: z
+      .array(
+        z.object({
+          label: z.string(),
+          items: z.array(z.string()),
+        })
+      )
+      .default([]),
+    /** 参加方法などの補足メモ */
+    note: z.string().optional(),
+    /** 詳細・申し込み先リンク */
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          href: z.string(),
+          primary: z.boolean().default(false),
+        })
+      )
+      .default([]),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { sponsors2027, keynotes2027, events2027, workshops2027 };
