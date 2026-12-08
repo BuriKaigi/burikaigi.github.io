@@ -1,0 +1,27 @@
+# ワークショップ・ハッカソン 1 件 = 1 ファイル。
+# このファイルをコピーして、先頭の _ を外したファイル名で保存する（例: hackathon.yaml）。
+# _ で始まるファイルは読み込まれない。項目は src/content.config.ts の workshops2027 を参照。
+title: ワークショップ名
+category: ハンズオン # 任意。種別ラベル
+day: 1 # 任意。1 = DAY 1, 2 = DAY 2
+description: |-
+  概要文を書きます。
+
+  空行を入れると段落に分かれます。
+topicsLabel: テーマ # 任意。既定値は「テーマ」
+topics: # 任意
+  - トピック 1
+  - トピック 2
+details: # 任意。右側の要点パネルに出す項目
+  - label: 日時
+    items:
+      - 2027年1月8日（金）13:00〜15:00
+  - label: 会場
+    items:
+      - 富山国際会議場
+note: 参加にあたっての補足があれば書きます。 # 任意
+links: # 任意
+  - label: 詳細・参加申し込み
+    href: https://example.com/
+    primary: true
+order: 0 # 任意。並び順（昇順）

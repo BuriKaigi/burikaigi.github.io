@@ -6,13 +6,14 @@ import Overview from '~/components/2027/Overview.astro';
 import News from '~/components/2027/News.astro';
 import Keynotes from '~/components/2027/Keynotes.astro';
 import Events from '~/components/2027/Events.astro';
+import Workshops from '~/components/2027/Workshops.astro';
 import EventInfo from '~/components/2027/EventInfo.astro';
 import Sponsors from '~/components/2027/Sponsors.astro';
 import ComingSoonSection from '~/components/2027/ComingSoonSection.astro';
 import BuriEasterEgg from '~/components/2027/BuriEasterEgg.astro';
 import Footer from '~/components/2027/Footer.astro';
 import { conference } from '~/data/2027/conference';
-import { getEvents, getKeynotes, getSponsors } from '~/data/2027/content';
+import { getEvents, getKeynotes, getSponsors, getWorkshops } from '~/data/2027/content';
 import type { NewsItem, NewsModule } from '~/types/news';
 
 // `_` プレフィックスのファイルは Astro routing から除外されるため、TOP の
@@ -31,7 +32,12 @@ const latestNews: NewsItem[] = allNews
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 3);
 
-const [speakers, events, sponsors] = await Promise.all([getKeynotes(), getEvents(), getSponsors()]);
+const [speakers, events, workshops, sponsors] = await Promise.all([
+  getKeynotes(),
+  getEvents(),
+  getWorkshops(),
+  getSponsors(),
+]);
 const keynotes = speakers.filter((s) => s.data.keynote);
 const invitedTalks = speakers.filter((s) => !s.data.keynote);
 
@@ -41,7 +47,6 @@ const sections = [
   { id: 'news', label: 'お知らせ', visible: latestNews.length > 0 },
   { id: 'keynote', label: '基調講演', visible: keynotes.length > 0 },
   { id: 'keynotes', label: '招待講演', visible: invitedTalks.length > 0 },
-  // 内容が決まるまでは Coming Soon で出しておく
   { id: 'workshops', label: 'ワークショップ', visible: true },
   { id: 'events', label: 'イベント', visible: events.length > 0 },
   { id: 'event-info', label: '開催情報', visible: true },
@@ -59,7 +64,14 @@ const nav = sections.filter((s) => s.visible).map((s) => ({ href: `#${s.id}`, la
     {shown.has('news') && <News news={latestNews} />}
     {shown.has('keynote') && <Keynotes id="keynote" title="基調講演" keynotes={keynotes} featured />}
     {shown.has('keynotes') && <Keynotes id="keynotes" title="招待講演" keynotes={invitedTalks} />}
-    {shown.has('workshops') && <ComingSoonSection id="workshops" title="ワークショップ" />}
+    {
+      shown.has('workshops') &&
+        (workshops.length > 0 ? (
+          <Workshops workshops={workshops} />
+        ) : (
+          <ComingSoonSection id="workshops" title="ワークショップ" />
+        ))
+    }
     {shown.has('events') && <Events events={events} />}
     {shown.has('event-info') && <EventInfo />}
     {shown.has('sponsors') && <Sponsors sponsors={sponsors} />}

@@ -1,0 +1,252 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = {
+  id?: string;
+  title?: string;
+  workshops: CollectionEntry<'workshops2027'>[];
+};
+
+const { id = 'workshops', title = 'ワークショップ', workshops } = Astro.props;
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<section class="paper" id={id}>
+  <div class="wrap">
+    <h2 class="section-title">{title}</h2>
+    <ul class="list">
+      {
+        workshops.map(({ data }) => {
+          const paragraphs = data.description.split(/\n{2,}/).filter(Boolean);
+          const hasDetails = data.details.length > 0;
+          return (
+            <li class="card">
+              <div class:list={['card-grid', { single: !hasDetails }]}>
+                <div class="main">
+                  {(data.day || data.category) && (
+                    <div class="badges">
+                      {data.day && <span class="day">DAY {data.day}</span>}
+                      {data.category && <span class="category">{data.category}</span>}
+                    </div>
+                  )}
+                  <h3>{data.title}</h3>
+                  <div class="description">
+                    {paragraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+                  {data.topics.length > 0 && (
+                    <div class="topics">
+                      <p class="topics-label">{data.topicsLabel}</p>
+                      <ul class="topic-list">
+                        {data.topics.map((topic) => (
+                          <li>{topic}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {data.note && <p class="note">{data.note}</p>}
+                  {data.links.length > 0 && (
+                    <div class="actions">
+                      {data.links.map((link) => (
+                        <a
+                          class:list={['btn', link.primary ? 'primary' : 'ghost']}
+                          href={link.href}
+                          target={isExternal(link.href) ? '_blank' : undefined}
+                          rel={isExternal(link.href) ? 'noopener noreferrer' : undefined}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                {hasDetails && (
+                  <dl class="details">
+                    {data.details.map((detail) => (
+                      <div class="row">
+                        <dt>{detail.label}</dt>
+                        <dd>
+                          <ul>
+                            {detail.items.map((item) => (
+                              <li>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .paper {
+    padding-top: clamp(56px, 8vw, 104px);
+  }
+  .section-title {
+    color: var(--ai);
+  }
+  .list {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+  }
+  .card {
+    border: 2px solid var(--ai);
+    border-radius: 20px;
+    padding: clamp(24px, 3.5vw, 40px);
+    background: var(--shiro);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(24px, 4vw, 40px);
+    align-items: start;
+  }
+  .card-grid.single {
+    grid-template-columns: 1fr;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .day {
+    background: var(--kin);
+    color: var(--ai-ink);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .category {
+    border: 1.5px solid var(--ai);
+    color: var(--ai);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 1px 10px;
+    border-radius: 999px;
+  }
+  .main h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.4;
+    color: var(--ai);
+    margin: 0 0 16px;
+  }
+  .description p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .description p + p {
+    margin-top: 12px;
+  }
+  .topics {
+    margin-top: 20px;
+  }
+  .topics-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ai);
+  }
+  .topic-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topic-list li {
+    padding: 4px 12px;
+    background: var(--washi);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .note {
+    margin: 18px 0 0;
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .details {
+    margin: 0;
+    padding: 20px 24px;
+    background: var(--washi);
+    border-radius: 14px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .row:first-child {
+    padding-top: 0;
+  }
+  .row:last-child {
+    padding-bottom: 0;
+  }
+  .row + .row {
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--ai);
+  }
+  dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    font-variant-numeric: tabular-nums;
+  }
+  dd ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  dd li + li {
+    margin-top: 4px;
+  }
+  @media (max-width: 760px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+    .details {
+      padding: 16px 20px;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>
