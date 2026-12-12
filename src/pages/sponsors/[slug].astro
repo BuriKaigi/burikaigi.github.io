@@ -79,7 +79,15 @@ const aspect = data.logo ? logoAspect(data.logo) : null;
             )}
             {data.youtube && (
               <li>
-                <a class="btn ghost" href={data.youtube} target="_blank" rel="noopener noreferrer">
+                <a class="btn ghost youtube" href={data.youtube} target="_blank" rel="noopener noreferrer">
+                  {/* 角丸の枠に再生ボタンを抜いたアイコン。ボタンの文字色に合わせるためインラインで置く */}
+                  <svg viewBox="0 0 24 17" width="20" height="14" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      d="M4 0h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM9.5 4.5v8l7-4z"
+                    />
+                  </svg>
                   YouTube
                 </a>
               </li>
@@ -161,7 +169,8 @@ const aspect = data.logo ? logoAspect(data.logo) : null;
     padding: 0;
     list-style: none;
   }
-  .x {
+  .x,
+  .youtube {
     display: inline-flex;
     align-items: center;
     gap: 8px;
