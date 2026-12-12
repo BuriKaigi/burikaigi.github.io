@@ -7,6 +7,7 @@ export const sponsorPlans = [
   { id: 'gando', label: 'ガンドスポンサー', size: 'md' },
   { id: 'fukuragi', label: 'フクラギスポンサー', size: 'md' },
   { id: 'kozukura', label: 'コヅクラスポンサー', size: 'sm' },
+  { id: 'media', label: 'メディアスポンサー', size: 'lg' },
   { id: 'supporter', label: '後援', size: 'lg' },
 ] as const;
 
