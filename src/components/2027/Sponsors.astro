@@ -11,8 +11,8 @@ type Props = {
 
 const groups = groupByPlan(Astro.props.sponsors);
 
-// 正方形のロゴの幅（枠の内側の幅に対する %）。後援は枠が 2:1 で低いので小さめにする
-const logoBase = (planId: string) => (planId === 'supporter' ? 42 : 50);
+// 正方形のロゴの幅（枠の内側の幅に対する %）。メディアスポンサー・後援は枠が 2:1 で低いので小さめにする
+const logoBase = (planId: string) => (planId === 'media' || planId === 'supporter' ? 42 : 50);
 const recruitment = conference.sponsorRecruitment;
 ---
 
@@ -134,6 +134,10 @@ const recruitment = conference.sponsorRecruitment;
   .plan {
     margin-top: 32px;
   }
+  /* 協賛プラン（氷見ブリ〜コヅクラ）とメディアスポンサー以降の間を広げて区切る */
+  .plan:has(> .plan-media) {
+    margin-top: 72px;
+  }
   .plan h3 {
     display: flex;
     align-items: center;
@@ -197,7 +201,8 @@ const recruitment = conference.sponsorRecruitment;
   a.tile:hover {
     border-color: var(--ai);
   }
-  /* 後援は 2:1 のまま（スポンサーより控えめに見せる） */
+  /* メディアスポンサー・後援は 2:1 のまま（スポンサーより控えめに見せる） */
+  .logos.plan-media .tile,
   .logos.plan-supporter .tile {
     aspect-ratio: 2 / 1;
   }

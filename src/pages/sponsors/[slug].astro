@@ -51,7 +51,7 @@ const aspect = data.logo ? logoAspect(data.logo) : null;
       {plan && <p class="plan">{plan.label}</p>}
       <h1>{data.name}</h1>
       {
-        (data.url || data.x) && (
+        (data.url || data.x || data.youtube) && (
           <ul class="links">
             {data.url && (
               <li>
@@ -74,6 +74,21 @@ const aspect = data.logo ? logoAspect(data.logo) : null;
                     <path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm297.1 84L257.3 234.6 379.4 396H283.8L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5L313.6 116h47.5zM323.3 367.6L153.4 142.9H125.1L296.9 367.6h26.3z" />
                   </svg>
                   @{data.x}
+                </a>
+              </li>
+            )}
+            {data.youtube && (
+              <li>
+                <a class="btn ghost youtube" href={data.youtube} target="_blank" rel="noopener noreferrer">
+                  {/* 角丸の枠に再生ボタンを抜いたアイコン。ボタンの文字色に合わせるためインラインで置く */}
+                  <svg viewBox="0 0 24 17" width="20" height="14" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      d="M4 0h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM9.5 4.5v8l7-4z"
+                    />
+                  </svg>
+                  YouTube
                 </a>
               </li>
             )}
@@ -154,7 +169,8 @@ const aspect = data.logo ? logoAspect(data.logo) : null;
     padding: 0;
     list-style: none;
   }
-  .x {
+  .x,
+  .youtube {
     display: inline-flex;
     align-items: center;
     gap: 8px;

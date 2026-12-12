@@ -30,6 +30,8 @@ const sponsors2027 = defineCollection({
     /** Webサイト。詳細ページに出す */
     url: z.url().optional(),
     x: z.string().optional(),
+    /** YouTube チャンネルの URL。詳細ページに出す */
+    youtube: z.url().optional(),
     order: z.number().default(0),
     /** true ならサイトに出さない（ロゴ未着などでデータだけ用意しておく場合） */
     hidden: z.boolean().default(false),
