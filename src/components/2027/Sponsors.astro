@@ -134,6 +134,10 @@ const recruitment = conference.sponsorRecruitment;
   .plan {
     margin-top: 32px;
   }
+  /* 協賛プラン（氷見ブリ〜コヅクラ）とメディアスポンサー以降の間を広げて区切る */
+  .plan:has(> .plan-media) {
+    margin-top: 72px;
+  }
   .plan h3 {
     display: flex;
     align-items: center;
