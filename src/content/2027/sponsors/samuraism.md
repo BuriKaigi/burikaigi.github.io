@@ -6,7 +6,7 @@ appliedAt: 2026-12-02T11:28:00+09:00
 plan: buri
 url: https://samuraism.com/
 x: Samuraism
-hidden: true # ロゴ未着。ロゴを置いて logo を書いたらこの行を消す
+logo: /images/2027/sponsors/samuraism.svg
 ---
 富山の皆さま、1年ブリです！
 
