@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { conference } from '~/data/2027/conference';
 import { groupByPlan } from '~/data/2027/content';
+import { individualDonorLabel, individualDonors } from '~/data/2027/individualDonors';
 import { logoAspect, logoWidthPercent } from '~/data/2027/logo';
 import { sponsorPath } from '~/data/2027/paths';
 
@@ -10,6 +11,8 @@ type Props = {
 };
 
 const groups = groupByPlan(Astro.props.sponsors);
+// 個人寄付はコヅクラスポンサーの直後（メディアスポンサーより前）に出す
+const donorsAfter = groups.findLastIndex(({ plan }) => plan.id !== 'media' && plan.id !== 'supporter');
 
 // 正方形のロゴの幅（枠の内側の幅に対する %）。メディアスポンサー・後援は枠が 2:1 で低いので小さめにする
 const logoBase = (planId: string) => (planId === 'media' || planId === 'supporter' ? 42 : 50);
@@ -47,35 +50,52 @@ const recruitment = conference.sponsorRecruitment;
     }
 
     {
-      groups.map(({ plan, sponsors }) => (
-        <section class="plan">
-          <h3>{plan.label}</h3>
-          <ul class:list={['logos', plan.size, `plan-${plan.id}`]}>
-            {sponsors.map(({ data }) => {
-              // ロゴがなければ、鰤を透かした枠に名前を文字で出す。リンク先は詳細ページ
-              // 縦横比から幅を決め、横長・縦長のロゴでも見た目の面積がそろうようにする
-              const aspect = data.logo ? logoAspect(data.logo) : null;
-              const content = data.logo ? (
-                <img
-                  src={data.logo}
-                  alt={data.name}
-                  loading="lazy"
-                  style={aspect ? `width: ${logoWidthPercent(aspect, logoBase(plan.id))}%` : undefined}
-                />
-              ) : (
-                <span class="name">{data.name}</span>
-              );
-              const tileClass = ['tile', { 'no-logo': !data.logo }];
-              return (
-                <li>
-                  <a class:list={tileClass} href={sponsorPath(data.pageSlug)} title={data.name}>
-                    {content}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+      groups.map(({ plan, sponsors }, i) => (
+        <>
+          <section class="plan">
+            <h3>{plan.label}</h3>
+            <ul class:list={['logos', plan.size, `plan-${plan.id}`]}>
+              {sponsors.map(({ data }) => {
+                // ロゴがなければ、鰤を透かした枠に名前を文字で出す。リンク先は詳細ページ
+                // 縦横比から幅を決め、横長・縦長のロゴでも見た目の面積がそろうようにする
+                const aspect = data.logo ? logoAspect(data.logo) : null;
+                const content = data.logo ? (
+                  <img
+                    src={data.logo}
+                    alt={data.name}
+                    loading="lazy"
+                    style={aspect ? `width: ${logoWidthPercent(aspect, logoBase(plan.id))}%` : undefined}
+                  />
+                ) : (
+                  <span class="name">{data.name}</span>
+                );
+                const tileClass = ['tile', { 'no-logo': !data.logo }];
+                return (
+                  <li>
+                    <a class:list={tileClass} href={sponsorPath(data.pageSlug)} title={data.name}>
+                      {content}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          {i === donorsAfter && individualDonors.length > 0 && (
+            <section class="plan">
+              <h3>{individualDonorLabel}</h3>
+              <ul class="logos plan-donors">
+                {individualDonors.map((d) => (
+                  <li>
+                    <a class="tile donor" href={d.url} target="_blank" rel="noopener noreferrer" title={d.name}>
+                      <img src={d.icon} alt="" loading="lazy" />
+                      <span class="name">{d.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       ))
     }
   </div>
@@ -232,6 +252,41 @@ const recruitment = conference.sponsorRecruitment;
     line-height: 1.4;
     color: var(--ai);
   }
+  /* 個人寄付は枠を使わず、アイコン自体をスポンサーの枠と同じ線・角丸で囲み、下に名前を置く */
+  /* 列で割らず 1 人分の幅を固定し、中央に寄せて詰めて並べる */
+  .logos.plan-donors {
+    gap: 16px 8px;
+  }
+  .logos.plan-donors > li {
+    width: 96px;
+  }
+  .tile.donor {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    aspect-ratio: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .tile.donor img {
+    width: 80px;
+    height: 80px;
+    max-width: 100%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .tile.donor:hover img {
+    border-color: var(--ai);
+  }
+  .tile.donor .name {
+    font-size: 12px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
   @media (max-width: 760px) {
     .logos.xl {
       --cols: 1;
@@ -242,6 +297,16 @@ const recruitment = conference.sponsorRecruitment;
     }
     .logos.sm {
       --cols: 3;
+    }
+    .logos.plan-donors > li {
+      width: 72px;
+    }
+    .tile.donor img {
+      width: 56px;
+      height: 56px;
+    }
+    .tile.donor .name {
+      font-size: 11px;
     }
   }
 </style>
