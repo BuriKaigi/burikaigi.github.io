@@ -4,7 +4,7 @@
 name: 株式会社サンプル
 pageSlug: sample # 必須。詳細ページの URL（/sponsors/sample/）。Webサイトのドメインから決め（example.co.jp → example）、一度決めたら変えない
 appliedAt: 2026-09-10T23:46:00+09:00 # 任意。fortee の申込日時。プラン内はこの順に並ぶ
-plan: buri # himi-buri / buri / gando / fukuragi / kozukura / media / supporter（src/data/2027/sponsorPlans.ts）
+plan: buri # himi-buri / buri / gando / fukuragi / kozukura / equipment / media / supporter（src/data/2027/sponsorPlans.ts）
 logo: /images/2027/sponsors/sample.svg # 任意。public/images/2027/sponsors/ に置いたロゴ。省略すると名前を文字で表示
 url: https://example.com/ # 任意。詳細ページに出すWebサイト
 x: example # 任意。@ は不要

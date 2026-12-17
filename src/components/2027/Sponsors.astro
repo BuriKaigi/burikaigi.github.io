@@ -154,8 +154,9 @@ const recruitment = conference.sponsorRecruitment;
   .plan {
     margin-top: 32px;
   }
-  /* 協賛プラン（氷見ブリ〜コヅクラ）とメディアスポンサー以降の間を広げて区切る */
-  .plan:has(> .plan-media) {
+  /* 協賛プラン（氷見ブリ〜機材）・メディアスポンサー・後援の間をそれぞれ広げて区切る */
+  .plan:has(> .plan-media),
+  .plan:has(> .plan-supporter) {
     margin-top: 72px;
   }
   .plan h3 {
