@@ -9,6 +9,8 @@ interface Props {
   publishedTime?: string;
   /** OG 画像のサイト内パス（/ 始まり） */
   ogImage?: string;
+  /** true なら検索エンジンにインデックスさせない（当日案内など、直リンクだけで配るページ） */
+  noindex?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   ogDescription,
   publishedTime,
   ogImage = '/images/ogp.png',
+  noindex = false,
 } = Astro.props;
 const myTitle = ['BuriKaigi', title, name].filter(Boolean).join(' | ');
 const ogTitleResolved = ogTitle ?? 'BuriKaigi';
@@ -48,6 +51,7 @@ const ogUrl = Astro.site
     <meta charset="UTF-8" />
     <meta name="description" content={description}>
     <meta name="viewport" content="width=device-width" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" sizes="16x16" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
