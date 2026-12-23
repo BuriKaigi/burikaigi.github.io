@@ -254,9 +254,11 @@ const recruitment = conference.sponsorRecruitment;
     color: var(--ai);
   }
   /* 個人寄付は枠を使わず、アイコン自体をスポンサーの枠と同じ線・角丸で囲み、下に名前を置く */
-  /* 列で割らず 1 人分の幅を固定し、中央に寄せて詰めて並べる */
+  /* 列で割らず 1 人分の幅を固定し、中央に寄せて詰めて並べる。1 行は最大 8 人 */
   .logos.plan-donors {
     gap: 16px 8px;
+    max-width: calc(96px * 8 + 8px * 7);
+    margin-inline: auto;
   }
   .logos.plan-donors > li {
     width: 96px;
