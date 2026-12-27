@@ -45,19 +45,10 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
             </dd>
           </div>
         </dl>
-        {(conference.registrationUrl || conference.timetableUrl) && (
-          <div class="actions">
-            {conference.registrationUrl && (
-              <a class="btn kin" href={conference.registrationUrl} target="_blank" rel="noopener noreferrer">
-                参加申し込み
-              </a>
-            )}
-            {conference.timetableUrl && (
-              <a class="btn ghost" href={conference.timetableUrl} target="_blank" rel="noopener noreferrer">
-                タイムテーブル
-              </a>
-            )}
-          </div>
+        {conference.timetableUrl && (
+          <a class="timetable" href={conference.timetableUrl} target="_blank" rel="noopener noreferrer">
+            タイムテーブル<span class="arrow" aria-hidden="true">→</span>
+          </a>
         )}
       </div>
     </div>
@@ -173,18 +164,26 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     font-size: 13px;
     opacity: 0.8;
   }
-  .actions {
+  /* 告知リンクより一回り小さくし、申し込みと区別するため塗らずに白の枠線で出す。幅は上の罫線とそろえる */
+  .timetable {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
     margin-top: 28px;
-  }
-  .actions .btn.ghost {
-    background: transparent;
-    border-color: var(--shiro);
+    padding: 0.5em 1.4em;
+    border: 2px solid var(--shiro);
+    border-radius: 999px;
     color: var(--shiro);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background 0.2s;
   }
-  .actions .btn.ghost:hover {
+  .timetable:hover {
     background: rgba(255, 255, 255, 0.1);
   }
   @media (max-width: 760px) {

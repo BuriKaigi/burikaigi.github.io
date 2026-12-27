@@ -21,10 +21,10 @@ export const conference = {
   /** 開催情報欄の「参加費」 */
   fee: ['無料', '事前登録制（connpass）', '2 日間の参加も、1 日だけの参加も可能'],
   lead: '年に一度、寒ブリの季節に、ソフトウェア開発・IT の最前線に立つエキスパートを全国から北陸へお招きし、技術の旬を持ち寄るカンファレンスです。',
-  /** 参加申し込み（connpass など）。設定するとヘッダーと「BuriKaigiとは？」に申し込みボタンを出す */
+  /** 参加申し込み（connpass など）。設定するとヘッダーに申し込みボタンを出す */
   registrationUrl: 'https://toyama-eng.connpass.com/event/411004/' as string | undefined,
-  /** タイムテーブル（fortee など）。設定すると「BuriKaigiとは？」にリンクを出す */
-  timetableUrl: undefined as string | undefined,
+  /** タイムテーブル（fortee など）。設定するとヘッダーと「BuriKaigiとは？」にリンクを出す */
+  timetableUrl: 'https://fortee.jp/burikaigi-2027/timetable' as string | undefined,
   x: 'burikaigi',
   /**
    * スポンサー募集中の告知。設定するとスポンサーが 0 件でもスポンサー欄を出し、その先頭に表示する。

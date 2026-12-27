@@ -1,10 +1,12 @@
 ---
 type Props = {
-  nav: { href: string; label: string }[];
+  /** 外部 URL は別タブで開く。pinned は狭い画面でも隠さない */
+  nav: { href: string; label: string; pinned?: boolean }[];
   registrationUrl?: string;
 };
 
 const { nav, registrationUrl } = Astro.props;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <header class="site-header">
@@ -12,8 +14,17 @@ const { nav, registrationUrl } = Astro.props;
     <img src="/images/2027/logo-text.svg" alt="BuriKaigi 2027" width="1228" height="515" />
   </a>
   <nav class="nav" aria-label="ナビゲーション">
-    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-    <a class="presskit" href="/presskit/">Press Kit</a>
+    {nav.map((item) => (
+      <a
+        class:list={{ pinned: item.pinned }}
+        href={item.href}
+        target={isExternal(item.href) ? '_blank' : undefined}
+        rel={isExternal(item.href) ? 'noopener noreferrer' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+    <a class="pinned presskit" href="/presskit/">Press Kit</a>
     {registrationUrl && (
       <a class="btn primary entry" href={registrationUrl} target="_blank" rel="noopener noreferrer">
         参加申し込み
@@ -79,20 +90,35 @@ const { nav, registrationUrl } = Astro.props;
       height: 36px;
     }
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1000px) {
     .nav:has(.entry) {
-      gap: 8px;
+      gap: 16px;
     }
-    .nav:has(.entry) a:not(.btn):not(.presskit) {
+    .nav:has(.entry) a:not(.btn):not(.pinned) {
       display: none;
     }
   }
-  /* 狭い画面ではページ内リンクを隠し、Press Kit と申し込みボタンを残す */
+  /* 狭い画面ではリンクを隠し、pinned のものと申し込みボタンを残す */
   @media (max-width: 720px) {
     .nav {
       gap: 8px;
     }
-    .nav a:not(.btn):not(.presskit) {
+    .nav a:not(.btn):not(.pinned) {
+      display: none;
+    }
+  }
+  /* スマホ幅では入りきらないため、フッターにもある Press Kit を隠す */
+  @media (max-width: 480px) {
+    .nav:has(.entry) {
+      gap: 8px;
+    }
+    .nav:has(.entry) a.presskit:not(.btn) {
+      display: none;
+    }
+  }
+  /* 折り返してしまう極端に狭い幅では、申し込みボタンだけにする */
+  @media (max-width: 350px) {
+    .nav:has(.entry) a.pinned:not(.btn) {
       display: none;
     }
   }
