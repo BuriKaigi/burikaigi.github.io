@@ -4,9 +4,9 @@ name: "株式会社ZENKIGEN"
 pageSlug: zenkigen
 appliedAt: 2026-12-24T20:31:00+09:00
 plan: gando
+logo: /images/2027/sponsors/zenkigen.png
 url: https://zenkigen.co.jp/
 x: zenkigen_corp
-hidden: true # ロゴ未着。ロゴを置いて logo を書いたらこの行を消す
 ---
 私たちは「はたらく人の理想」をつくるために、ITと科学で組織課題に立ち向かうAIテックカンパニーです。
 「人の持つ能力のすべてを発揮する」という意味を持つ禅の言葉「全機現」が社名の由来です。
