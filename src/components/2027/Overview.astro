@@ -164,10 +164,11 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     font-size: 13px;
     opacity: 0.8;
   }
-  /* 告知リンクより一回り小さくし、申し込みと区別するため塗らずに白の枠線で出す */
+  /* 告知リンクより一回り小さくし、申し込みと区別するため塗らずに白の枠線で出す。幅は上の罫線とそろえる */
   .timetable {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5em;
     margin-top: 28px;
     padding: 0.5em 1.4em;
