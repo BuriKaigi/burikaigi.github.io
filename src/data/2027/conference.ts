@@ -23,7 +23,7 @@ export const conference = {
   lead: '年に一度、寒ブリの季節に、ソフトウェア開発・IT の最前線に立つエキスパートを全国から北陸へお招きし、技術の旬を持ち寄るカンファレンスです。',
   /** 参加申し込み（connpass など）。設定するとヘッダーに申し込みボタンを出す */
   registrationUrl: 'https://toyama-eng.connpass.com/event/411004/' as string | undefined,
-  /** タイムテーブル（fortee など）。設定すると「BuriKaigiとは？」に大きくリンクを出す */
+  /** タイムテーブル（fortee など）。設定するとヘッダーと「BuriKaigiとは？」にリンクを出す */
   timetableUrl: 'https://fortee.jp/burikaigi-2027/timetable' as string | undefined,
   x: 'burikaigi',
   /**

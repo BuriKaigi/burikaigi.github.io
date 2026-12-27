@@ -10,7 +10,7 @@ type Props = ComponentProps<typeof Layout>;
 
 const nav = [
   { href: '/#overview', label: 'BuriKaigiとは？' },
-  { href: '/news/', label: 'お知らせ' },
+  ...(conference.timetableUrl ? [{ href: conference.timetableUrl, label: 'タイムテーブル', pinned: true }] : []),
 ];
 ---
 

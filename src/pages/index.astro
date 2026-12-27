@@ -43,17 +43,27 @@ const invitedTalks = speakers.filter((s) => !s.data.keynote);
 
 // データが 1 件もないセクションは、本文・ナビとも出さない
 const sections = [
-  { id: 'overview', label: 'BuriKaigiとは？', visible: true },
-  { id: 'news', label: 'お知らせ', visible: latestNews.length > 0 },
-  { id: 'keynote', label: '基調講演', visible: keynotes.length > 0 },
-  { id: 'keynotes', label: '招待講演', visible: invitedTalks.length > 0 },
-  { id: 'workshops', label: 'ワークショップ', visible: true },
-  { id: 'events', label: 'イベント', visible: events.length > 0 },
-  { id: 'event-info', label: '開催情報', visible: true },
-  { id: 'sponsors', label: 'スポンサー', visible: sponsors.length > 0 || conference.sponsorRecruitment !== undefined },
+  { id: 'overview', visible: true },
+  { id: 'news', visible: latestNews.length > 0 },
+  { id: 'keynote', visible: keynotes.length > 0 },
+  { id: 'keynotes', visible: invitedTalks.length > 0 },
+  { id: 'workshops', visible: true },
+  { id: 'events', visible: events.length > 0 },
+  { id: 'event-info', visible: true },
+  { id: 'sponsors', visible: sponsors.length > 0 || conference.sponsorRecruitment !== undefined },
 ];
 const shown = new Set(sections.filter((s) => s.visible).map((s) => s.id));
-const nav = sections.filter((s) => s.visible).map((s) => ({ href: `#${s.id}`, label: s.label }));
+const link = (id: string, label: string) => (shown.has(id) ? [{ href: `#${id}`, label }] : []);
+// 基調講演と招待講演は、メニューでは「講演情報」にまとめて先にある方へ送る
+const nav = [
+  ...link('overview', 'BuriKaigiとは？'),
+  ...link(shown.has('keynote') ? 'keynote' : 'keynotes', '講演情報'),
+  ...(conference.timetableUrl ? [{ href: conference.timetableUrl, label: 'タイムテーブル', pinned: true }] : []),
+  ...link('workshops', 'ワークショップ'),
+  ...link('events', 'イベント'),
+  ...link('event-info', '開催情報'),
+  ...link('sponsors', 'スポンサー'),
+];
 ---
 
 <Layout title="2027" ogTitle="BuriKaigi 2027">
